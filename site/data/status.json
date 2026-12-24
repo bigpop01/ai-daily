@@ -2,6 +2,11 @@
   "schedule": "08:00",
   "issues": [
     {
+      "file": "20261224-122002.json",
+      "at": "2026-12-24T12:20:02+08:00",
+      "count": 4
+    },
+    {
       "file": "20261224-114732.json",
       "at": "2026-12-24T11:47:32+08:00",
       "count": 7
@@ -58,33 +63,43 @@
     {
       "name": "OpenAI Codex",
       "url": "https://api.github.com/repos/openai/codex/releases/latest",
-      "status": "error",
-      "count": 0,
-      "message": "HTTP 403 · 请求额度已用尽"
+      "status": "ok",
+      "count": 1,
+      "message": "抓取成功"
     },
     {
       "name": "Claude Code",
       "url": "https://api.github.com/repos/anthropics/claude-code/releases?per_page=5",
-      "status": "error",
-      "count": 0,
-      "message": "HTTP 403 · 请求额度已用尽"
+      "status": "ok",
+      "count": 5,
+      "message": "抓取成功"
     },
     {
       "name": "Gemini CLI",
       "url": "https://api.github.com/repos/google-gemini/gemini-cli/releases?per_page=10",
-      "status": "error",
-      "count": 0,
-      "message": "HTTP 403 · 请求额度已用尽"
+      "status": "ok",
+      "count": 2,
+      "message": "抓取成功"
     },
     {
       "name": "Ollama",
       "url": "https://api.github.com/repos/ollama/ollama/releases?per_page=6",
-      "status": "error",
-      "count": 0,
-      "message": "HTTP 403 · 请求额度已用尽"
+      "status": "ok",
+      "count": 6,
+      "message": "抓取成功"
     }
   ],
   "attempts": [
+    {
+      "checkedAt": "2026-12-24T12:20:02+08:00",
+      "state": "ok",
+      "message": "新增 4 条动态、4 条方法、0 条变化。通过筛选的动态不足 5 条，按实际条数发布。",
+      "fetched": 235,
+      "candidates": 16,
+      "added": 4,
+      "ok": 10,
+      "total": 10
+    },
     {
       "checkedAt": "2026-12-24T11:47:32+08:00",
       "state": "initial",
