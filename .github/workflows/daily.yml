@@ -1,0 +1,102 @@
+name: AI Daily
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * *'   # UTC 00:00 = 北京时间 08:00
+    - cron: '47 0 * * *'  # 当天正常完成就跳过，防止整点漏调度
+
+permissions: {}
+concurrency:
+  group: ai-daily-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    permissions:
+      contents: write
+    outputs:
+      publish: ${{ steps.gate.outputs.publish }}
+      state: ${{ steps.refresh.outputs.state }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - id: gate
+        name: Check today's edition
+        env:
+          TRIGGER: ${{ github.event_name }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt, json, os, pathlib
+          info = json.loads(pathlib.Path("site/data/status.json").read_text())
+          tz = dt.timezone(dt.timedelta(hours=8))
+          today = dt.datetime.now(tz).date().isoformat()
+          last = info["attempts"][0] if info["attempts"] else {}
+          from scripts.update import schedule
+          due = today + "T" + schedule(pathlib.Path("."))
+          checked = last.get("checkedAt","")
+          done = (checked[:10] == today and checked[:16] >= due and
+                  (last.get("state") in {"ok","quiet"} or
+                   (last.get("state") == "partial" and last.get("added",0) > 0)))
+          run = os.environ["TRIGGER"] == "workflow_dispatch" or not done
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              print("publish=" + str(run).lower(), file=f)
+          PY
+      - uses: actions/setup-python@v7
+        if: steps.gate.outputs.publish == 'true'
+        with:
+          python-version: '3.12'
+      - name: Run offline tests
+        if: steps.gate.outputs.publish == 'true'
+        run: python -m unittest discover -s tests
+      - name: Cache verified model and CPU runtime
+        if: steps.gate.outputs.publish == 'true'
+        uses: actions/cache@v6
+        continue-on-error: true
+        with:
+          path: |
+            .engine/*.gguf
+            .engine/llama-*.tar.gz
+          key: cpu-${{ runner.os }}-${{ hashFiles('scripts/engine.py') }}
+      - id: refresh
+        name: Fetch, curate and validate
+        if: steps.gate.outputs.publish == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -m scripts.update
+      - name: Save archive and run status
+        if: steps.gate.outputs.publish == 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- site/data
+          if ! git diff --cached --quiet; then
+            git commit -m "Update AI daily edition and fetch log"
+            git pull --rebase origin "$GITHUB_REF_NAME"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.gate.outputs.publish == 'true'
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.publish == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
+      - name: Signal an incomplete refresh after publishing its log
+        if: needs.build.outputs.state == 'error'
+        run: exit 1

@@ -1,0 +1,188 @@
+{
+  "updatedAt": "2026-12-24T11:46:35+08:00",
+  "origin": "reviewed",
+  "news": [
+    {
+      "id": "n-2cfeb77b36143aae59",
+      "title": "GitHub Copilot 上线两款 Claude 5.6 模型",
+      "summary": "GitHub Copilot 已正式提供 Claude Opus 5.6 和 Sonnet 5.6。GitHub 的早期测试显示，Opus 5.6 比上一版用更少步骤解决了更多终端和多步编程任务。",
+      "benefit": "找一个需要跨文件修改的旧问题，让两个模型分别给出补丁，用同一套回归测试比较结果。",
+      "score": 5,
+      "tags": [
+        "Claude",
+        "编程效率"
+      ],
+      "category": "编程",
+      "source": "GitHub Changelog",
+      "url": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/",
+      "published": "2026-12-22",
+      "originalTitle": "Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot"
+    },
+    {
+      "id": "n-14fad7a6a689356cf1",
+      "title": "Google 表格和文档的部分功能接入 Helium",
+      "summary": "Google 正在为 Workspace 用户更新文档、表格、幻灯片和 Apps Script 中的部分功能。官方给出的用例包括对比两份供应商方案，找出交付范围、时间表和合规承诺的差异。",
+      "benefit": "把两份脱敏报价单放进 Gemini，要求逐项列差异、原文位置和仍需向供应商确认的问题。",
+      "score": 4,
+      "tags": [
+        "Gemini",
+        "效率"
+      ],
+      "category": "办公",
+      "source": "Google Workspace",
+      "url": "https://workspaceupdates.googleblog.com/2026/12/introducing-gemini-helium-in-google-workspace.html",
+      "published": "2026-12-19",
+      "originalTitle": "Introducing Gemini Helium in Google Workspace"
+    },
+    {
+      "id": "n-1c98ed477b1867aad6",
+      "title": "Google Chat 新增智能体会话专区",
+      "summary": "Google Chat 把智能体会话集中到 Agents 分区，桌面、Android 和 iOS 都支持。账号至少有一个可用智能体时，分区会自动出现。",
+      "benefit": "把常用的会议、写作助手固定在分区顶部，减少在普通群聊中来回查找的时间。",
+      "score": 4,
+      "tags": [
+        "Google Chat",
+        "团队协作"
+      ],
+      "category": "办公",
+      "source": "Google Workspace",
+      "url": "https://workspaceupdates.googleblog.com/2026/12/find-and-organize-your-ai-agents-in-new-Agents-section-in-Google-Chat.html",
+      "published": "2026-12-19",
+      "originalTitle": "Find and organize your AI agents in the new Agents section in Google Chat"
+    },
+    {
+      "id": "n-f73fc0864db2636843",
+      "title": "Google Vids 新增 186 种地区配音",
+      "summary": "Google Vids 的预设声音总数增至 216 种，覆盖 84 种语言和 47 个地区。用户可按语言、地区或音高筛选，插入视频前可以试听。",
+      "benefit": "同一条商品演示片面向不同地区时，先试听两种当地口音，再请熟悉该地区的同事确认表达。",
+      "score": 3,
+      "tags": [
+        "Google Vids",
+        "语音设计"
+      ],
+      "category": "设计",
+      "source": "Google Workspace",
+      "url": "https://workspaceupdates.googleblog.com/2026/12/choose-from-200-regional-voices-for-voiceovers-in-Google-Vids.html",
+      "published": "2026-12-19",
+      "originalTitle": "Choose from 200+ regional voices for voiceovers in Google Vids"
+    },
+    {
+      "id": "n-64007cf476abdd92e0",
+      "title": "Gemini Notebook 支持用漫画解释笔记",
+      "summary": "Gemini Notebook 新增由 Nano Banana 3 驱动的漫画制作功能，可把选中的材料转成视觉故事。音频概览也新增了测试版沉浸式格式，支持调整说话人、语言和口音。",
+      "benefit": "选一段复杂的操作说明，做成分镜漫画，逐格核对步骤是否与原文一致。",
+      "score": 3,
+      "tags": [
+        "Gemini",
+        "学习工具"
+      ],
+      "category": "学习",
+      "source": "Google Workspace",
+      "url": "https://workspaceupdates.googleblog.com/2026/12/more-ways-to-learn-with-immersive-audio-Overviews-and-comics-in-Gemini-Notebook.html",
+      "published": "2026-12-19",
+      "originalTitle": "More ways to learn with Immersive Audio Overviews and comics in Gemini Notebook"
+    }
+  ],
+  "methods": [
+    {
+      "id": "m-sheet-formula",
+      "title": "写 Excel 公式前，先列出会算错的行",
+      "problem": "公式在示例行可用，遇到空白、重复编号或文本数字就给出错误结果。",
+      "category": "办公",
+      "tags": [
+        "Excel",
+        "数据处理"
+      ],
+      "steps": [
+        "写清表格软件和版本、列名、首行位置，再贴五行脱敏样本。",
+        "先核对每个测试样本的预期值，补充空白和重复编号的处理规则。",
+        "在副本里试算，对比预期值和实际值，全部通过后再向下填充。"
+      ],
+      "prompt": "我用【软件和版本】，公式分隔符为【逗号或分号】，目标是【计算规则】。列与样本见下方。请先给测试表，包含正常值、空白、重复键、文本数字和无匹配项，逐个写出预期结果与理由。规则不够时先问我。确认后给出【目标单元格】可粘贴的公式，说明哪些引用要固定、往下填充后哪一处会变化。只用我的版本支持的函数，不确定时说明。\n【列名、行号与脱敏样本】",
+      "tools": [
+        "Gemini（网页版，文本对话）",
+        "ChatGPT（网页版，文本对话）"
+      ],
+      "updated": "2026-12-24"
+    },
+    {
+      "id": "m-weekly-brief",
+      "title": "用工作记录写一份能推动决策的周报",
+      "problem": "一周的工作记录很长，读者看完仍不知道哪些事需要自己拍板。",
+      "category": "办公",
+      "tags": [
+        "周报",
+        "总结"
+      ],
+      "steps": [
+        "按日期贴出本周记录和上周承诺，注明周报读者。",
+        "核对同一事项的最新进展，删掉重复统计，确认哪些结果已交付。",
+        "把仍需决策的事项放在开头，检查每个请求是否有明确期限。"
+      ],
+      "prompt": "请为【读者】整理一份 300 字以内的周报。开头列出需要对方决定的事项、可选方案及拖延的影响，未提到的写“待补充”。随后逐条对照上周承诺，区分已交付、进行中、受阻。合并同一事项的多次记录，数字只引用材料，保留原单位和统计周期。末尾另附仅给我看的核对清单，标出前后矛盾的记录。\n上周承诺\n【承诺】\n本周记录\n【按日期排列的工作记录】",
+      "tools": [
+        "DeepSeek（网页版，文本对话）",
+        "Gemini（网页版，文本对话）"
+      ],
+      "updated": "2026-12-24"
+    },
+    {
+      "id": "m-regression",
+      "title": "把需求里的边界条件写成回归测试",
+      "problem": "功能主流程已经通过，临界值、重复操作和失败后的状态仍容易漏测。",
+      "category": "编程",
+      "tags": [
+        "测试",
+        "需求分析"
+      ],
+      "steps": [
+        "给每条业务规则编号，附上一个已有测试的写法。",
+        "先确认输入、预期结果和未定义行为，再选择需要生成的测试。",
+        "在本地测试环境运行，记录失败的断言并回查对应业务规则。"
+      ],
+      "prompt": "依据【编号需求】和【现有测试样例】，为【功能】做一张回归测试表。每行写规则编号、前置状态、输入、操作、预期输出、操作后状态。覆盖最小值及其两侧、重复提交、空输入和失败后重试，只保留本需求适用的情况。没有依据的预期写“规则待定”。待我确认后，用【语言和测试框架版本】给出选中用例的测试代码，沿用样例接口，禁止虚构调用方法。",
+      "tools": [
+        "Gemini（网页版，文本对话）",
+        "DeepSeek（网页版，文本对话）"
+      ],
+      "updated": "2026-12-24"
+    },
+    {
+      "id": "m-scope",
+      "title": "接单前先列清交付范围和验收条件",
+      "problem": "客户只说“做一套内容”，双方对数量、修改轮次和交付格式的理解可能不同。",
+      "category": "副业",
+      "tags": [
+        "需求分析",
+        "客户沟通"
+      ],
+      "steps": [
+        "脱敏后粘贴客户原话，补充自己能提供的服务范围。",
+        "核对明确要求与尚未确认的项目，选出最影响工作量的三个问题。",
+        "拿到回复后更新交付表，逐项确认数量、格式、验收方式和时间。"
+      ],
+      "prompt": "根据客户原话【脱敏需求】和我的服务范围【可提供的内容】，整理交付清单。每行列出交付物、数量、格式、客户需提供的材料、修改轮次、期限和可观察的验收条件。明确要求附原句，推测另列，缺失写“待确认”。从最影响工作量的缺项中选三个，写成一段可以发给客户的简短问题。请勿替我承诺费用、时间或额外服务。",
+      "tools": [
+        "DeepSeek（网页版，文本对话）",
+        "ChatGPT（网页版，文本对话）"
+      ],
+      "updated": "2026-12-24"
+    }
+  ],
+  "changes": [
+    {
+      "id": "c-1c98ed477b1867aad6",
+      "title": "在 Google Chat 里找 Gemini",
+      "before": "在快捷方式里查找 Ask Gemini。",
+      "after": "账号获得权限后，在 Agents 分区寻找并固定 Gemini 会话。",
+      "url": "https://workspaceupdates.googleblog.com/2026/12/find-and-organize-your-ai-agents-in-new-Agents-section-in-Google-Chat.html",
+      "source": "Google Workspace",
+      "published": "2026-12-19",
+      "category": "办公",
+      "tags": [
+        "Google Chat",
+        "团队协作"
+      ]
+    }
+  ]
+}

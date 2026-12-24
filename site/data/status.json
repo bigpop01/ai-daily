@@ -1,0 +1,119 @@
+{
+  "schedule": "08:00",
+  "issues": [
+    {
+      "file": "20261224-114732.json",
+      "at": "2026-12-24T11:47:32+08:00",
+      "count": 7
+    },
+    {
+      "file": "20261224-114635.json",
+      "at": "2026-12-24T11:46:35+08:00",
+      "count": 5
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenAI",
+      "url": "https://openai.com/news/rss.xml",
+      "status": "ok",
+      "count": 168,
+      "message": "抓取成功"
+    },
+    {
+      "name": "Google Gemini",
+      "url": "https://blog.google/products-and-platforms/products/gemini/rss/",
+      "status": "ok",
+      "count": 20,
+      "message": "抓取成功"
+    },
+    {
+      "name": "DeepSeek",
+      "url": "https://api-docs.deepseek.com/zh-cn/updates/",
+      "status": "ok",
+      "count": 2,
+      "message": "抓取成功"
+    },
+    {
+      "name": "Google AI",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/rss/",
+      "status": "ok",
+      "count": 20,
+      "message": "抓取成功"
+    },
+    {
+      "name": "Google Workspace",
+      "url": "https://feeds.feedburner.com/GoogleAppsUpdates",
+      "status": "ok",
+      "count": 15,
+      "message": "抓取成功"
+    },
+    {
+      "name": "GitHub Changelog",
+      "url": "https://blog.github.com/changelog/feed/",
+      "status": "ok",
+      "count": 3,
+      "message": "抓取成功"
+    },
+    {
+      "name": "OpenAI Codex",
+      "url": "https://api.github.com/repos/openai/codex/releases/latest",
+      "status": "error",
+      "count": 0,
+      "message": "HTTP 403 · 请求额度已用尽"
+    },
+    {
+      "name": "Claude Code",
+      "url": "https://api.github.com/repos/anthropics/claude-code/releases?per_page=5",
+      "status": "error",
+      "count": 0,
+      "message": "HTTP 403 · 请求额度已用尽"
+    },
+    {
+      "name": "Gemini CLI",
+      "url": "https://api.github.com/repos/google-gemini/gemini-cli/releases?per_page=10",
+      "status": "error",
+      "count": 0,
+      "message": "HTTP 403 · 请求额度已用尽"
+    },
+    {
+      "name": "Ollama",
+      "url": "https://api.github.com/repos/ollama/ollama/releases?per_page=6",
+      "status": "error",
+      "count": 0,
+      "message": "HTTP 403 · 请求额度已用尽"
+    }
+  ],
+  "attempts": [
+    {
+      "checkedAt": "2026-12-24T11:47:32+08:00",
+      "state": "initial",
+      "message": "本期由人工整理，包含 7 条动态、4 条方法和 3 条变化。下方是本机试跑时的源状态，部署后将使用 GitHub 内置令牌。",
+      "fetched": 221,
+      "candidates": 16,
+      "added": 7,
+      "ok": 6,
+      "total": 10
+    },
+    {
+      "checkedAt": "2026-12-24T11:46:35+08:00",
+      "state": "partial",
+      "message": "本机自动试跑生成 5 条动态和 4 条方法，4 个 GitHub 接口达到匿名限额。试跑结果已核对并补充 1 条变化。",
+      "fetched": 221,
+      "candidates": 16,
+      "added": 5,
+      "ok": 6,
+      "total": 10
+    },
+    {
+      "checkedAt": "2026-12-24T11:34:42+08:00",
+      "state": "initial",
+      "ok": 7,
+      "total": 10,
+      "added": 7,
+      "fetched": 223,
+      "candidates": 0,
+      "message": "首期由编辑整理并核对官方原文。这里显示本地连通性测试，匿名请求限额导致 3 个源跳过。部署后由 GitHub Actions 自动更新。"
+    }
+  ]
+}

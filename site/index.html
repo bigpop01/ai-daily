@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="每天精选值得关注的 AI 动态、实战工作流与方法变更。">
+  <title>拾光 AI · 每日简报</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('sg:theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
+</head>
+<body>
+  <header id="top"><div class="wrap topbar">
+    <a href="./" class="brand" aria-label="拾光 AI 首页"><img src="mark.svg" width="35" height="35" alt="">拾光<span>AI</span></a>
+    <nav aria-label="阅读板块">
+      <button data-tab="home" class="active">每日简报</button>
+      <button data-tab="methods">实战方法</button>
+      <button data-tab="changes">变化速览</button>
+      <button data-tab="saved">我的收藏</button>
+    </nav>
+    <div class="tools">
+      <label class="search"><span data-i="search"></span><input id="search" type="search" autocomplete="off" maxlength="100" placeholder="搜索资讯、方法…" aria-label="搜索资讯、方法"><kbd>/</kbd></label>
+      <button class="square" id="archive" title="历史归档" aria-label="历史归档"><span data-i="history"></span></button>
+      <button class="square" id="theme" aria-label="切换深浅色"><span data-i="moon"></span></button>
+    </div>
+  </div></header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="art" aria-hidden="true"></div>
+      <div class="hero-content">
+        <div class="day"><span data-i="calendar"></span><span id="date">北京时间</span></div>
+        <h1 id="headline">AI 每日简报</h1>
+        <div class="meta"><span id="last"></span><span id="next"></span><button data-action="logs" id="logBtn"><i></i>更新日志<span data-i="chev"></span></button></div>
+      </div>
+    </section>
+    <div id="notice" role="status" hidden></div>
+    <div class="layout">
+      <div class="feed">
+        <div class="sectionhead">
+          <h2><span id="listLabel">精选动态</span><small id="total"></small></h2>
+          <div class="controls">
+            <label class="selectable"><span data-i="clock"></span><select id="timeframe" aria-label="时间筛选">
+              <option value="0">不限时间</option><option value="1">今天</option><option value="7">近 7 天</option><option value="30">近 30 天</option><option value="90">近 90 天</option>
+            </select><span data-i="down"></span></label>
+            <button id="filterBtn" aria-expanded="false" aria-controls="filters"><span data-i="filter"></span>筛选</button>
+          </div>
+        </div>
+        <section id="filters" aria-label="详细筛选" hidden>
+          <label>分类<select id="category" aria-label="分类"></select></label>
+          <label>标签<select id="tag" aria-label="标签"></select></label>
+          <label>排序<select id="order" aria-label="排序"><option value="default">推荐顺序</option><option value="recent">最新优先</option><option value="score">重要优先</option></select></label>
+          <label><input type="checkbox" id="unread">仅看未读</label>
+          <button data-action="reset" class="link">重置</button>
+        </section>
+        <div id="chips" aria-label="快捷筛选"></div>
+        <div id="cards" aria-live="polite"><p class="empty">正在读取简报…</p></div>
+      </div>
+      <aside id="aside"></aside>
+    </div>
+  </main>
+  <footer class="wrap"><span>拾光 AI &nbsp;·&nbsp; 北京时间 UTC+8 &nbsp;·&nbsp; 摘要请以原文为准</span><button data-action="logs">抓取日志</button><a href="#top">回到顶部 ↑</a></footer>
+  <dialog id="dialog" aria-labelledby="dialogTitle">
+    <div class="dialoghead"><h2 id="dialogTitle"></h2><button class="square" data-action="close" aria-label="关闭窗口"><span data-i="close"></span></button></div>
+    <div id="dialogBody"></div>
+  </dialog>
+  <div role="status" id="toast" hidden></div>
+  <noscript>请启用 JavaScript 来阅读和筛选简报。</noscript>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+[
+  {"name":"OpenAI","type":"rss","url":"https://openai.com/news/rss.xml","hosts":["openai.com","www.openai.com"]},
+  {"name":"Google Gemini","type":"rss","url":"https://blog.google/products-and-platforms/products/gemini/rss/"},
+  {"name":"DeepSeek","type":"deepseek","url":"https://api-docs.deepseek.com/zh-cn/updates/"},
+  {"name":"Google AI","type":"rss","url":"https://blog.google/innovation-and-ai/technology/ai/rss/"},
+  {"name":"Google Workspace","type":"rss","url":"https://feeds.feedburner.com/GoogleAppsUpdates","hosts":["workspaceupdates.googleblog.com"],"upgradeHttp":true,"keywords":["Gemini","NotebookLM","AI ","Workspace Studio","MCP"]},
+  {"name":"GitHub Changelog","type":"rss","url":"https://blog.github.com/changelog/feed/","hosts":["blog.github.com","github.blog"],"keywords":["Copilot","GitHub Models","AI ","agentic","MCP"]},
+  {"name":"OpenAI Codex","type":"github","url":"https://api.github.com/repos/openai/codex/releases/latest"},
+  {"name":"Claude Code","type":"github","url":"https://api.github.com/repos/anthropics/claude-code/releases?per_page=5"},
+  {"name":"Gemini CLI","type":"github","url":"https://api.github.com/repos/google-gemini/gemini-cli/releases?per_page=10"},
+  {"name":"Ollama","type":"github","url":"https://api.github.com/repos/ollama/ollama/releases?per_page=6"}
+]

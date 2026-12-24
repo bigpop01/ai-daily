@@ -1,0 +1,9 @@
+{
+  "interests": ["办公", "写作", "编程", "设计", "副业"],
+  "tools": ["ChatGPT", "Gemini", "DeepSeek"],
+  "keywords": ["额度", "降价", "开源", "自动化", "Copilot", "Codex", "NotebookLM", "Google Vids", "Workspace", "image", "video", "pricing", "quota", "open source", "Excel", "API"],
+  "exclude": ["融资", "估值", "venture fund", "weekly recap", "year in review", "fundraising", "raises $", "investing in", "announces funding", "opening an openai office"],
+  "lookbackDays": 10,
+  "newsLimit": 7,
+  "methodCount": 4
+}

@@ -1,0 +1,258 @@
+{
+  "news": [
+    {
+      "title": "Gemini Helium 向免费用户开放",
+      "summary": "Google 开始向 Gemini 应用、AI Studio 和 API 推出 Helium，支持 100 万 token 的上下文。免费用户在 Gemini 应用里由系统按任务自动选用该模型，无法保证每次都用上。",
+      "benefit": "把作品集 PDF 和新版排版要求交给 Gemini，试着转成可编辑的 Google 幻灯片。",
+      "category": "办公",
+      "tags": [
+        "Gemini",
+        "模型",
+        "效率"
+      ],
+      "score": 5,
+      "source": "Google",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "published": "2026-12-18",
+      "originalTitle": "Introducing Gemini Helium",
+      "id": "n-edc39669740582c9e4"
+    },
+    {
+      "title": "ChatGPT 和 Codex 可直接为项目配音",
+      "summary": "OpenAI 开始向付费用户的网页端和桌面端开放声音生成，可用文字描述旁白、环境声和音效的播放时机。在 ChatGPT 中需启用较高推理级别，API 暂不支持。",
+      "benefit": "做产品演示时，先给关键操作加旁白，再逐段调整提示音的时间和音量，检查它们是否盖过人声。",
+      "category": "设计",
+      "tags": [
+        "ChatGPT",
+        "Codex",
+        "音频"
+      ],
+      "score": 4,
+      "source": "OpenAI",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "published": "2026-12-23",
+      "originalTitle": "Add sound to your projects in ChatGPT and Codex",
+      "id": "n-5cfde2ad6c6323ba2f"
+    },
+    {
+      "title": "DeepSeek V4.1 Flash 加强多步电脑操作",
+      "summary": "DeepSeek 网页端、客户端和 API 已同步更新至 1214 版，API 调用方式不变。新版能并行调用工具，还能在配好智能体框架并获得授权后读取屏幕、操作软件。",
+      "benefit": "已有自动化脚本可以沿用原调用方式，用同一组测试任务对比耗时和结果，尤其留意并行步骤的先后依赖。",
+      "category": "编程",
+      "tags": [
+        "DeepSeek",
+        "模型",
+        "开源"
+      ],
+      "score": 5,
+      "source": "DeepSeek",
+      "url": "https://api-docs.deepseek.com/zh-cn/news/news261214/",
+      "published": "2026-12-14",
+      "originalTitle": "DeepSeek V4.1 Flash 进阶更新：自主执行，一步到位",
+      "id": "n-3dc3fe7e9a462df122"
+    },
+    {
+      "title": "Google Vids 免费生成额度限时增至每月 25 条",
+      "summary": "Google Vids 将每月免费生成 AI 视频的上限从 4 条提高到 25 条。活动覆盖个人 Google 账号和 Google Workspace 账号，持续到 2027 年 1 月 31 日。",
+      "benefit": "给同一个商品脚本试做三种开场，先比较前几秒的信息是否清楚，再决定哪一版值得精剪。",
+      "category": "副业",
+      "tags": [
+        "Google Vids",
+        "额度",
+        "视频"
+      ],
+      "score": 4,
+      "source": "Google",
+      "url": "https://blog.google/products-and-platforms/products/workspace/vids-25-videos-offer/",
+      "published": "2026-12-16",
+      "originalTitle": "Generate more AI videos in Google Vids through January 31",
+      "id": "n-19aeb4ed278b94e18f"
+    },
+    {
+      "title": "ChatGPT 营销插件可复用品牌资料起草文案",
+      "summary": "新的 Marketing 插件可参考你选定的客户调研、品牌规范和往期活动，起草营销简报、邮件和广告。具体能连接哪些应用，取决于套餐、地区和工作区权限。",
+      "benefit": "用同一份产品说明生成邮件和社交平台短文，让模型为每个卖点标明材料出处，再逐一核对。",
+      "category": "写作",
+      "tags": [
+        "ChatGPT",
+        "工具",
+        "营销"
+      ],
+      "score": 4,
+      "source": "OpenAI",
+      "url": "https://openai.com/index/market-beyond-your-means/",
+      "published": "2026-12-18",
+      "originalTitle": "Market beyond your means",
+      "id": "n-73a02bdceac0baa1bc"
+    },
+    {
+      "title": "GitHub Copilot 停用两款编程模型",
+      "summary": "GitHub Copilot 已在聊天、行内编辑和代码补全等场景停用 Kimi K3 与 MAI-Code-1.1-Flash。官方分别推荐 Kimi K3.1 Pro 和 MAI Code 2 Flash，组织账号可能需要管理员先开放权限。",
+      "benefit": "检查工作流或编辑器配置里是否固定了旧模型名，换用受支持的模型后跑一次原有测试。",
+      "category": "编程",
+      "tags": [
+        "Copilot",
+        "模型",
+        "政策"
+      ],
+      "score": 4,
+      "source": "GitHub",
+      "url": "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/",
+      "published": "2026-12-18",
+      "originalTitle": "GitHub Copilot models deprecated on December 18, 2026",
+      "id": "n-c0ff18c9cc1ed697c3"
+    },
+    {
+      "title": "ChatGPT 语音能边看手机屏幕边给操作提示",
+      "summary": "GPT-Live-1.2 可以一边处理实时画面，一边听用户说话并作答。Plus、Pro 等符合条件的用户可在 iOS 和 Android 版 ChatGPT 中共享相机画面或手机屏幕。",
+      "benefit": "学用新应用时，先关闭敏感通知，再共享屏幕，让它每次只讲下一步操作，等你点完再继续。",
+      "category": "学习",
+      "tags": [
+        "ChatGPT",
+        "语音",
+        "视频"
+      ],
+      "score": 4,
+      "source": "OpenAI",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+      "published": "2026-12-18",
+      "originalTitle": "Introducing GPT-Live-1.2 with full-duplex video",
+      "id": "n-05af3e46e842947557"
+    }
+  ],
+  "changes": [
+    {
+      "title": "把 PDF 作品集改成演示稿",
+      "before": "逐页截图，再把文字复制到幻灯片里排版。",
+      "after": "让 Gemini 把 PDF 转成可编辑的 Google 幻灯片，再按参考页改版并核对原图。",
+      "id": "c-edc39669740582c9e4",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "source": "Google",
+      "category": "办公",
+      "tags": [
+        "Gemini",
+        "模型",
+        "效率"
+      ],
+      "published": "2026-12-18"
+    },
+    {
+      "title": "给演示视频加音效",
+      "before": "单独找音效素材，导入剪辑软件后手动对齐。",
+      "after": "有权限时，直接在 ChatGPT 或 Codex 描述音效和出现时机，试听后再调。",
+      "id": "c-5cfde2ad6c6323ba2f",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "source": "OpenAI",
+      "category": "设计",
+      "tags": [
+        "ChatGPT",
+        "Codex",
+        "音频"
+      ],
+      "published": "2026-12-23"
+    },
+    {
+      "title": "更新 Copilot 的模型配置",
+      "before": "在工作流中固定使用 Kimi K3 或 MAI-Code-1.1-Flash。",
+      "after": "分别改用 Kimi K3.1 Pro 或 MAI Code 2 Flash，先确认账号有权限。",
+      "id": "c-c0ff18c9cc1ed697c3",
+      "url": "https://blog.github.com/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/",
+      "source": "GitHub",
+      "category": "编程",
+      "tags": [
+        "Copilot",
+        "模型",
+        "政策"
+      ],
+      "published": "2026-12-18"
+    }
+  ],
+  "updatedAt": "2026-12-24T11:47:32+08:00",
+  "origin": "curated",
+  "methods": [
+    {
+      "id": "m-meeting",
+      "title": "把会议讨论拆成可追踪的待办",
+      "problem": "一场会里既有建议也有决定，会后很容易把一句“可以考虑”写成任务。",
+      "category": "办公",
+      "tags": [
+        "会议",
+        "总结"
+      ],
+      "steps": [
+        "把纪要按发言顺序编号，用角色名替换人名，保留会议日期。",
+        "粘贴模板和纪要，先核对模型列出的决定与原句。",
+        "只把明确承诺的事项录入任务表，再用追问清单向参会人确认缺项。"
+      ],
+      "prompt": "会议日期为【日期】。请把以下记录分成已决定、已承诺的行动、仍在讨论三组。行动表逐行写任务、负责人、期限、验收条件、原句编号。每行只写一件事，缺失项写“待确认”。建议与假设留在讨论组。遇到“下周前”等含糊时间保留原话。最后给出最多三条会后追问，每条只确认一个缺项。\n会议记录\n【带编号的纪要】",
+      "tools": [
+        "ChatGPT（网页版，文本对话）",
+        "DeepSeek（网页版，文本对话）"
+      ],
+      "updated": "2026-12-24"
+    },
+    {
+      "id": "m-adapt-copy",
+      "title": "把一篇长文改成两种渠道的短稿",
+      "problem": "同一篇内容要发到不同渠道，简单截短会丢失适用条件和操作细节。",
+      "category": "写作",
+      "tags": [
+        "内容创作",
+        "改写"
+      ],
+      "steps": [
+        "给出两个渠道的受众、字数上限和希望读者采取的行动。",
+        "先检查模型提取的事实清单，指定必须保留的限定词。",
+        "对照原稿核验数字和范围，再分别调整开头与结尾。"
+      ],
+      "prompt": "请将原稿改写成两份短稿。渠道一【平台、读者、字数、希望读者做什么】，渠道二【平台、读者、字数、希望读者做什么】。先列出共用的事实、关键数字和适用条件，再分别写稿。每份用一个具体场景开头，保留一项读者能马上执行的操作。禁止增加案例、承诺和未经原稿支持的效果。最后列出两份稿子各自省略了什么，方便我复核。\n原稿\n【正文】",
+      "tools": [
+        "DeepSeek（网页版，文本对话）",
+        "ChatGPT（网页版，文本对话）"
+      ],
+      "updated": "2026-12-24"
+    },
+    {
+      "id": "m-bug-repro",
+      "title": "从报错日志缩小到最小复现",
+      "problem": "一段很长的堆栈里有多个报错，直接改代码很难判断哪一步真正有效。",
+      "category": "编程",
+      "tags": [
+        "调试",
+        "测试"
+      ],
+      "steps": [
+        "删除密钥、账号和真实数据，保留运行环境、触发动作与首个异常。",
+        "让模型按证据强弱排序可能原因，每次只选一个可逆的验证动作。",
+        "在测试环境执行，把实际输出贴回对话，再决定是否需要修改代码。"
+      ],
+      "prompt": "环境为【语言、版本、依赖】，触发步骤为【步骤】，预期【预期结果】，实际【实际结果】。请从下列日志指出首个有用的异常并引用行号。列出最多三个可能原因，分别说明支持证据、反例和只改一个变量的验证办法。给出最短的本地复现步骤、预期观察结果和还缺的材料。不要假称已运行代码，也不要建议删除数据或变更生产环境。\n【脱敏日志和相关代码】",
+      "tools": [
+        "DeepSeek（网页版，文本对话）",
+        "ChatGPT（网页版，文本对话）"
+      ],
+      "updated": "2026-12-24"
+    },
+    {
+      "id": "m-poster-brief",
+      "title": "把模糊的海报需求变成排版草案",
+      "problem": "需求方只有活动介绍和风格偏好，排版后才发现关键信息不醒目。",
+      "category": "设计",
+      "tags": [
+        "视觉设计",
+        "内容创作"
+      ],
+      "steps": [
+        "提供画布尺寸、阅读距离、已有素材和必须原样保留的文字。",
+        "生成两份文字版排版草案，分别突出利益点和行动入口。",
+        "在设计工具里快速搭出灰度稿，缩小后检查标题、时间和入口能否一眼看清。"
+      ],
+      "prompt": "我要做一张【尺寸和展示位置】海报，受众为【人群】，目标为【看完要做的事】。请从材料里找出三秒内必须看到的信息。给两种文字排版草案，按从上到下的顺序列出区块、占画布高度的大致比例、文案、文字层级及素材需求。两版分别优先突出活动价值和行动入口。原样保留【指定文字】，缺失的日期、价格、地址写“待补”，不要虚构。\n活动资料和可用素材\n【内容】",
+      "tools": [
+        "ChatGPT（网页版，文本对话）",
+        "Gemini（网页版，文本对话）"
+      ],
+      "updated": "2026-12-24"
+    }
+  ]
+}
