@@ -1,0 +1,160 @@
+{
+  "updatedAt": "2026-12-25T12:02:53+08:00",
+  "origin": "automatic",
+  "news": [
+    {
+      "id": "n-e0b1b9fb0053500cf9",
+      "title": "OpenAI 推出 GPT-6.2 Cyber 安全模型",
+      "summary": "GPT-6.2 Cyber 是专为漏洞研究和二进制逆向工程设计的网络安全模型。通过 Daybreak Red 提供早期访问权限。",
+      "benefit": "可尝试用 GPT-6.2 Cyber 分析代码漏洞或逆向二进制文件，提升安全开发能力。",
+      "score": 5,
+      "tags": [
+        "GPT",
+        "安全",
+        "漏洞"
+      ],
+      "category": "编程",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+      "published": "2026-12-21",
+      "originalTitle": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak"
+    },
+    {
+      "id": "n-d49d80ae763a198635",
+      "title": "Copilot for JetBrains 增加对话延续与远程会话启动",
+      "summary": "可在 Copilot Chat 中继续进行已有的 inline chat 对话，未接受的变更会随对话移动。新增远程会话启动方式，支持排除内部主机的自定义 HTTP 代理。",
+      "benefit": "在使用 JetBrains 工具时，可将中途中断的对话延续并保留历史，便于后续复盘。",
+      "score": 4,
+      "tags": [
+        "Copilot",
+        "效率"
+      ],
+      "category": "办公",
+      "source": "GitHub Changelog",
+      "url": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/",
+      "published": "2026-12-25",
+      "originalTitle": "Automations cron trigger and more in Copilot for JetBrains"
+    },
+    {
+      "id": "n-1b831fd86ff195c0fc",
+      "title": "Gemini Agent 接入 Google Workspace 商业版",
+      "summary": "Gemini Agent 现已集成到符合条件的 Google Workspace 商业版中。可在 Gmail 线程和 Drive 文件中生成报告、执行深度研究并构建可复用技能。",
+      "benefit": "可尝试用 Gemini Agent 自动整理邮件和文档，生成团队工作汇报。",
+      "score": 4,
+      "tags": [
+        "Gemini",
+        "Workspace",
+        "自动化"
+      ],
+      "category": "办公",
+      "source": "Google Workspace",
+      "url": "https://workspaceupdates.googleblog.com/2026/12/bringing-gemini-agent-and-new-admin-controls-to-Google-Workspace-Business-plans.html",
+      "published": "2026-12-17",
+      "originalTitle": "Bringing the Gemini agent and new admin controls to Google Workspace Business plans"
+    },
+    {
+      "id": "n-d7eba682aef7eefde3",
+      "title": "EmbeddingGemma 用于医学多模态数据搜索",
+      "summary": "支持在文本、图像和单细胞数据上构建私有、多模态的搜索与分类系统。适用于生物医学领域的专业场景。",
+      "benefit": "可尝试用 EmbeddingGemma 对医学图像和文本数据进行分类与检索。",
+      "score": 3,
+      "tags": [
+        "EmbeddingGemma",
+        "医学",
+        "数据"
+      ],
+      "category": "学习",
+      "source": "Google AI",
+      "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+      "published": "2026-12-18",
+      "originalTitle": "Introducing EmbeddingGemma for Biomedicine"
+    }
+  ],
+  "methods": [
+    {
+      "id": "m-sheet-formula",
+      "title": "写 Excel 公式前，先列出会算错的行",
+      "problem": "公式在示例行可用，遇到空白、重复编号或文本数字就给出错误结果。",
+      "category": "办公",
+      "tags": [
+        "Excel",
+        "数据处理"
+      ],
+      "steps": [
+        "写清表格软件和版本、列名、首行位置，再贴五行脱敏样本。",
+        "先核对每个测试样本的预期值，补充空白和重复编号的处理规则。",
+        "在副本里试算，对比预期值和实际值，全部通过后再向下填充。"
+      ],
+      "prompt": "我用【软件和版本】，公式分隔符为【逗号或分号】，目标是【计算规则】。列与样本见下方。请先给测试表，包含正常值、空白、重复键、文本数字和无匹配项，逐个写出预期结果与理由。规则不够时先问我。确认后给出【目标单元格】可粘贴的公式，说明哪些引用要固定、往下填充后哪一处会变化。只用我的版本支持的函数，不确定时说明。\n【列名、行号与脱敏样本】",
+      "tools": [
+        "Gemini（网页版，文本对话）",
+        "ChatGPT（网页版，文本对话）"
+      ],
+      "updated": "2026-12-24"
+    },
+    {
+      "id": "m-weekly-brief",
+      "title": "用工作记录写一份能推动决策的周报",
+      "problem": "一周的工作记录很长，读者看完仍不知道哪些事需要自己拍板。",
+      "category": "办公",
+      "tags": [
+        "周报",
+        "总结"
+      ],
+      "steps": [
+        "按日期贴出本周记录和上周承诺，注明周报读者。",
+        "核对同一事项的最新进展，删掉重复统计，确认哪些结果已交付。",
+        "把仍需决策的事项放在开头，检查每个请求是否有明确期限。"
+      ],
+      "prompt": "请为【读者】整理一份 300 字以内的周报。开头列出需要对方决定的事项、可选方案及拖延的影响，未提到的写“待补充”。随后逐条对照上周承诺，区分已交付、进行中、受阻。合并同一事项的多次记录，数字只引用材料，保留原单位和统计周期。末尾另附仅给我看的核对清单，标出前后矛盾的记录。\n上周承诺\n【承诺】\n本周记录\n【按日期排列的工作记录】",
+      "tools": [
+        "DeepSeek（网页版，文本对话）",
+        "Gemini（网页版，文本对话）"
+      ],
+      "updated": "2026-12-24"
+    },
+    {
+      "id": "m-ui-copy",
+      "title": "补齐页面空白、失败和加载时的文案",
+      "problem": "设计稿只有正常状态，用户遇到空列表或请求失败时不知道下一步怎么做。",
+      "category": "设计",
+      "tags": [
+        "交互设计",
+        "文案"
+      ],
+      "steps": [
+        "用文字描述页面目标、现有按钮和真实支持的恢复操作。",
+        "粘贴模板，核对首次使用、筛选无结果和加载失败等不同状态。",
+        "把文案放进手机端窄屏稿，逐项检查换行、按钮长度和操作是否真实可用。"
+      ],
+      "prompt": "为【页面】写一张状态文案表。用户想完成【任务】，页面现有操作为【操作列表】。分别处理首次使用、筛选无结果、加载中、网络失败、权限不足和操作成功。每行提供触发条件、标题（12 字内）、说明（35 字内）、按钮（6 字内）与点击结果。区分没有数据和暂时取不到数据。只写已有操作，遇到缺失功能标“需确认”，不要承诺自动保存或重试。\n语气参考\n【两句现有文案】",
+      "tools": [
+        "Gemini（网页版，文本对话）",
+        "ChatGPT（网页版，文本对话）"
+      ],
+      "updated": "2026-12-24"
+    },
+    {
+      "id": "m-compare",
+      "title": "把多份产品说明整理成选型表",
+      "problem": "各家方案的套餐、用量单位和适用地区不同，看起来相似的数字很难直接比较。",
+      "category": "调研",
+      "tags": [
+        "工具",
+        "对比分析"
+      ],
+      "steps": [
+        "从各家官方页面复制说明，附上网址、查看日期和套餐名称。",
+        "填写实际使用场景与不可妥协的条件，生成有来源标记的对照表。",
+        "逐个打开关键来源复核限制，给缺少证据的功能安排一次小规模试用。"
+      ],
+      "prompt": "我需要【使用场景】，必须满足【硬性条件】，典型用量为【频次和数量】。仅依据下方资料制作选型表，逐列比较适用地区、套餐、限制、计量单位和目标功能。每个单元格注明来源编号，未披露的写“未知”。口径不一致时指出差异，不做无依据换算。最后说明哪些方案符合硬性条件，哪些缺少证据，并给出一项最小试用任务和通过条件。\n【来源编号、网址、查看日期和原文】",
+      "tools": [
+        "ChatGPT（网页版，文本对话）",
+        "Gemini（网页版，文本对话）"
+      ],
+      "updated": "2026-12-24"
+    }
+  ],
+  "changes": []
+}

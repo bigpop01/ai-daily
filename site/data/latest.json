@@ -1,154 +1,157 @@
 {
-  "updatedAt": "2026-12-24T12:20:02+08:00",
+  "updatedAt": "2026-12-25T12:02:53+08:00",
   "origin": "automatic",
   "news": [
     {
-      "id": "n-9cf123afd8ab8a93be",
-      "title": "Codex 支持本地运行与推理控制",
-      "summary": "本地 `codex exec` 命令新增 `--effort` 和 `--reasoning-summary` 参数。可直接通过命令控制服务层级、审核员、网页搜索与记忆读取。",
-      "benefit": "在本地开发时，尝试使用 `--effort` 参数调整推理深度。",
+      "id": "n-e0b1b9fb0053500cf9",
+      "title": "OpenAI 推出 GPT-6.2 Cyber 安全模型",
+      "summary": "GPT-6.2 Cyber 是专为漏洞研究和二进制逆向工程设计的网络安全模型。通过 Daybreak Red 提供早期访问权限。",
+      "benefit": "可尝试用 GPT-6.2 Cyber 分析代码漏洞或逆向二进制文件，提升安全开发能力。",
       "score": 5,
       "tags": [
-        "Codex",
-        "本地运行"
+        "GPT",
+        "安全",
+        "漏洞"
       ],
       "category": "编程",
-      "source": "OpenAI Codex",
-      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
-      "published": "2026-12-23",
-      "originalTitle": "OpenAI Codex rust-v0.180.0"
+      "source": "OpenAI",
+      "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+      "published": "2026-12-21",
+      "originalTitle": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak"
     },
     {
-      "id": "n-4094dbfa3ad668f605",
-      "title": "ChatGPT 新增金融推理与数据功能",
-      "summary": "GPT-6.3 Astra 提升了金融领域的推理能力与搜索精度。新增公司筛选工具和更丰富的金融数据支持。",
-      "benefit": "在财务分析任务中，尝试使用新功能进行公司筛选与风险评估。",
+      "id": "n-d49d80ae763a198635",
+      "title": "Copilot for JetBrains 增加对话延续与远程会话启动",
+      "summary": "可在 Copilot Chat 中继续进行已有的 inline chat 对话，未接受的变更会随对话移动。新增远程会话启动方式，支持排除内部主机的自定义 HTTP 代理。",
+      "benefit": "在使用 JetBrains 工具时，可将中途中断的对话延续并保留历史，便于后续复盘。",
       "score": 4,
       "tags": [
-        "ChatGPT",
-        "金融"
+        "Copilot",
+        "效率"
       ],
       "category": "办公",
-      "source": "OpenAI",
-      "url": "https://openai.com/index/chatgpt-financial-services-updates",
-      "published": "2026-12-23",
-      "originalTitle": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra"
-    },
-    {
-      "id": "n-75b3b41e1811297e9e",
-      "title": "GPT-Ada 在 GitHub Copilot 开启私有预览",
-      "summary": "GPT-Ada 已在 GitHub Copilot 为特定用户开放私有预览。适用于复杂长任务，能挑战假设、探索替代方案并协调多智能体。",
-      "benefit": "若参与项目，可申请接入 GPT-Ada 进行复杂代码调试。",
-      "score": 4,
-      "tags": [
-        "GPT-Ada",
-        "GitHub Copilot"
-      ],
-      "category": "编程",
       "source": "GitHub Changelog",
-      "url": "https://blog.github.com/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/",
-      "published": "2026-12-21",
-      "originalTitle": "GPT-Ada is now in private preview for GitHub Copilot"
+      "url": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/",
+      "published": "2026-12-25",
+      "originalTitle": "Automations cron trigger and more in Copilot for JetBrains"
     },
     {
-      "id": "n-d477553fbd663e8933",
-      "title": "Gemini Live 1 实现自然实时音视频对话",
-      "summary": "发布 Gemini Live 1 和 Gemini Live Duplex 1，支持真实场景下的自然语音交互。实现音频与视频对话的前沿能力。",
-      "benefit": "尝试在会议或远程协作中使用 Gemini Live 进行实时语音交互。",
+      "id": "n-1b831fd86ff195c0fc",
+      "title": "Gemini Agent 接入 Google Workspace 商业版",
+      "summary": "Gemini Agent 现已集成到符合条件的 Google Workspace 商业版中。可在 Gmail 线程和 Drive 文件中生成报告、执行深度研究并构建可复用技能。",
+      "benefit": "可尝试用 Gemini Agent 自动整理邮件和文档，生成团队工作汇报。",
       "score": 4,
       "tags": [
         "Gemini",
-        "实时对话"
+        "Workspace",
+        "自动化"
       ],
       "category": "办公",
-      "source": "Google Gemini",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+      "source": "Google Workspace",
+      "url": "https://workspaceupdates.googleblog.com/2026/12/bringing-gemini-agent-and-new-admin-controls-to-Google-Workspace-Business-plans.html",
       "published": "2026-12-17",
-      "originalTitle": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1"
+      "originalTitle": "Bringing the Gemini agent and new admin controls to Google Workspace Business plans"
+    },
+    {
+      "id": "n-d7eba682aef7eefde3",
+      "title": "EmbeddingGemma 用于医学多模态数据搜索",
+      "summary": "支持在文本、图像和单细胞数据上构建私有、多模态的搜索与分类系统。适用于生物医学领域的专业场景。",
+      "benefit": "可尝试用 EmbeddingGemma 对医学图像和文本数据进行分类与检索。",
+      "score": 3,
+      "tags": [
+        "EmbeddingGemma",
+        "医学",
+        "数据"
+      ],
+      "category": "学习",
+      "source": "Google AI",
+      "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+      "published": "2026-12-18",
+      "originalTitle": "Introducing EmbeddingGemma for Biomedicine"
     }
   ],
   "methods": [
     {
-      "id": "m-fact-edit",
-      "title": "发稿前，逐句核对数字和引语",
-      "problem": "改稿时容易把试点范围写成全面开放，或把作者判断写成受访者原话。",
-      "category": "写作",
+      "id": "m-sheet-formula",
+      "title": "写 Excel 公式前，先列出会算错的行",
+      "problem": "公式在示例行可用，遇到空白、重复编号或文本数字就给出错误结果。",
+      "category": "办公",
       "tags": [
-        "校对",
-        "事实核查"
+        "Excel",
+        "数据处理"
       ],
       "steps": [
-        "把引用材料编号，保留日期、范围、原话和单位。",
-        "粘贴待发段落，让模型为每个可核查的主张寻找原文依据。",
-        "回到原文检查有争议的句子，确认后仅替换需要修改的片段。"
+        "写清表格软件和版本、列名、首行位置，再贴五行脱敏样本。",
+        "先核对每个测试样本的预期值，补充空白和重复编号的处理规则。",
+        "在副本里试算，对比预期值和实际值，全部通过后再向下填充。"
       ],
-      "prompt": "只依据我贴出的资料核对稿件。将含数字、引语、比较、因果或适用范围的句子拆成单个主张。输出表格，每行列出稿件片段、结论（有依据／部分支持／冲突／无依据）、资料编号、最短原文证据、最小修改建议。找不到原句就留空，禁止补造引文或链接。特别检查百分比和百分点、发布与试用、计划与已上线的区别。\n稿件\n【正文】\n资料\n【编号和原文摘录】",
+      "prompt": "我用【软件和版本】，公式分隔符为【逗号或分号】，目标是【计算规则】。列与样本见下方。请先给测试表，包含正常值、空白、重复键、文本数字和无匹配项，逐个写出预期结果与理由。规则不够时先问我。确认后给出【目标单元格】可粘贴的公式，说明哪些引用要固定、往下填充后哪一处会变化。只用我的版本支持的函数，不确定时说明。\n【列名、行号与脱敏样本】",
       "tools": [
-        "ChatGPT（网页版，文本对话）",
+        "Gemini（网页版，文本对话）",
+        "ChatGPT（网页版，文本对话）"
+      ],
+      "updated": "2026-12-24"
+    },
+    {
+      "id": "m-weekly-brief",
+      "title": "用工作记录写一份能推动决策的周报",
+      "problem": "一周的工作记录很长，读者看完仍不知道哪些事需要自己拍板。",
+      "category": "办公",
+      "tags": [
+        "周报",
+        "总结"
+      ],
+      "steps": [
+        "按日期贴出本周记录和上周承诺，注明周报读者。",
+        "核对同一事项的最新进展，删掉重复统计，确认哪些结果已交付。",
+        "把仍需决策的事项放在开头，检查每个请求是否有明确期限。"
+      ],
+      "prompt": "请为【读者】整理一份 300 字以内的周报。开头列出需要对方决定的事项、可选方案及拖延的影响，未提到的写“待补充”。随后逐条对照上周承诺，区分已交付、进行中、受阻。合并同一事项的多次记录，数字只引用材料，保留原单位和统计周期。末尾另附仅给我看的核对清单，标出前后矛盾的记录。\n上周承诺\n【承诺】\n本周记录\n【按日期排列的工作记录】",
+      "tools": [
+        "DeepSeek（网页版，文本对话）",
         "Gemini（网页版，文本对话）"
       ],
       "updated": "2026-12-24"
     },
     {
-      "id": "m-release-check",
-      "title": "从版本说明找出升级前要改的代码",
-      "problem": "依赖更新日志很长，难以判断哪些默认值和接口变化会影响当前项目。",
-      "category": "编程",
+      "id": "m-ui-copy",
+      "title": "补齐页面空白、失败和加载时的文案",
+      "problem": "设计稿只有正常状态，用户遇到空列表或请求失败时不知道下一步怎么做。",
+      "category": "设计",
       "tags": [
-        "版本更新",
-        "代码审查"
+        "交互设计",
+        "文案"
       ],
       "steps": [
-        "复制当前版本到目标版本之间的官方更新说明，给每段编号。",
-        "附上脱敏后的依赖版本和项目调用片段，要求逐项匹配变更。",
-        "先在单独分支跑原有测试，再按清单逐项迁移并比较结果。"
+        "用文字描述页面目标、现有按钮和真实支持的恢复操作。",
+        "粘贴模板，核对首次使用、筛选无结果和加载失败等不同状态。",
+        "把文案放进手机端窄屏稿，逐项检查换行、按钮长度和操作是否真实可用。"
       ],
-      "prompt": "项目准备将【依赖】从【当前版本】升级到【目标版本】。请按接口移除、默认值变化、配置变更、运行环境要求四类检查下方材料。逐条给出变更原文编号、命中的代码位置、可能影响、最小修改和能发现问题的测试。分开列出已确认影响和仍需检查的部分。没有官方依据的替代接口请留空。\n版本说明\n【带编号的说明】\n项目片段\n【版本、配置及调用代码】",
-      "tools": [
-        "ChatGPT（网页版，文本对话）",
-        "DeepSeek（网页版，文本对话）"
-      ],
-      "updated": "2026-12-24"
-    },
-    {
-      "id": "m-feedback",
-      "title": "从客户反馈排出下一轮改进顺序",
-      "problem": "同一位客户反复留言，容易让一个问题看起来比实际更普遍。",
-      "category": "副业",
-      "tags": [
-        "用户反馈",
-        "数据处理"
-      ],
-      "steps": [
-        "用匿名编号区分客户，保留留言编号、原句和发生环节。",
-        "按问题归类，同一客户在同一问题下只计一次。",
-        "抽查原句和数量，选一项小改动，记录修改前后同类反馈的变化。"
-      ],
-      "prompt": "请分析下方反馈，以“用户想做什么、在哪一步受阻”为标准归类。一条留言可提到多个问题，同一问题按不同客户编号去重计数。输出问题、独立客户数、代表留言编号、最短原话、影响、一次小改动、如何验证。无法识别客户的留言单独统计。按阻断任务的程度和人数排序，解释前三项的顺序。不要把样本比例推断成全部用户比例。\n【匿名客户编号、留言编号、环节及原话】",
-      "tools": [
-        "Gemini（网页版，文本对话）",
-        "DeepSeek（网页版，文本对话）"
-      ],
-      "updated": "2026-12-24"
-    },
-    {
-      "id": "m-recall",
-      "title": "把笔记变成一轮不提前泄题的自测",
-      "problem": "看笔记时觉得都会，合上资料却说不清原理和使用条件。",
-      "category": "学习",
-      "tags": [
-        "自测",
-        "笔记"
-      ],
-      "steps": [
-        "将一页笔记分段编号，注明想掌握的技能和当前水平。",
-        "每轮只回答一道题，先凭记忆作答，再查看遗漏的关键点。",
-        "保存答错的题目和对应段落，第二天换一个情境重做。"
-      ],
-      "prompt": "我正在学习【主题】，目前水平为【水平】。仅根据下方笔记设计五轮自测，覆盖回忆、解释、辨别误区和实际应用。每次只问一题，等我作答，不要预先给答案。收到回答后指出答对的部分、漏掉的条件和依据段落编号，再问下一题。笔记没有涵盖的内容请说“资料不足”。最后只为薄弱点生成两道换了情境的复习题。\n【带编号的笔记】",
+      "prompt": "为【页面】写一张状态文案表。用户想完成【任务】，页面现有操作为【操作列表】。分别处理首次使用、筛选无结果、加载中、网络失败、权限不足和操作成功。每行提供触发条件、标题（12 字内）、说明（35 字内）、按钮（6 字内）与点击结果。区分没有数据和暂时取不到数据。只写已有操作，遇到缺失功能标“需确认”，不要承诺自动保存或重试。\n语气参考\n【两句现有文案】",
       "tools": [
         "Gemini（网页版，文本对话）",
         "ChatGPT（网页版，文本对话）"
+      ],
+      "updated": "2026-12-24"
+    },
+    {
+      "id": "m-compare",
+      "title": "把多份产品说明整理成选型表",
+      "problem": "各家方案的套餐、用量单位和适用地区不同，看起来相似的数字很难直接比较。",
+      "category": "调研",
+      "tags": [
+        "工具",
+        "对比分析"
+      ],
+      "steps": [
+        "从各家官方页面复制说明，附上网址、查看日期和套餐名称。",
+        "填写实际使用场景与不可妥协的条件，生成有来源标记的对照表。",
+        "逐个打开关键来源复核限制，给缺少证据的功能安排一次小规模试用。"
+      ],
+      "prompt": "我需要【使用场景】，必须满足【硬性条件】，典型用量为【频次和数量】。仅依据下方资料制作选型表，逐列比较适用地区、套餐、限制、计量单位和目标功能。每个单元格注明来源编号，未披露的写“未知”。口径不一致时指出差异，不做无依据换算。最后说明哪些方案符合硬性条件，哪些缺少证据，并给出一项最小试用任务和通过条件。\n【来源编号、网址、查看日期和原文】",
+      "tools": [
+        "ChatGPT（网页版，文本对话）",
+        "Gemini（网页版，文本对话）"
       ],
       "updated": "2026-12-24"
     }
