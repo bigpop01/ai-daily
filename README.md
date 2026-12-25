@@ -15,7 +15,17 @@
 
 按以上设置预计 **每月 0 元**，无需信用卡、数据库、服务器、域名或常开的个人电脑。首次运行下载模型只发生在 GitHub 端，浏览器不会下载模型。仓库内容和网页都公开。请勿把私人笔记、客户数据、密码或密钥放进文件。收藏、已读、主题保存在浏览器，清理网站数据后会丢失，不跨设备同步。离线预览与正式网址也各自保存。
 
-> 时间是计划触发时刻。排队、下载、生成和发布还要花时间。整点高峰可能推迟甚至漏跑，所以还配置了 08:47 的检查。上次已发布新一期或正常确认无新消息时直接跳过。公开仓库连续 60 天没有活动可能被 GitHub 暂停定时任务。详见 [GitHub 定时任务说明](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)。
+> 时间是计划触发时刻。排队、下载、生成和发布还要花时间。整点高峰可能推迟甚至漏跑，所以还配置了 08:47 的检查。同一时间只会有一个流程写入归档。当天已出刊且线上数据一致时直接跳过。公开仓库连续 60 天没有活动可能被 GitHub 暂停定时任务。详见 [GitHub 定时任务说明](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)。
+
+### 独立晨间检查
+
+本站保留 GitHub 08:00 和 08:47 定时任务，同时通过 [cron.surf 公开仓库免费计划](https://cron.surf/zh/github) 调用 Morning check。只为本站仓库安装该 GitHub App 即可，无需把个人令牌交给调度服务。复制项目到新仓库时必须单独安装。
+
+- 每天北京时间 08:00、08:15、08:35 由外部服务调用 `.github/workflows/morning.yml`，再复用 `daily.yml`。两种入口共用同一把锁，依次检查默认分支最新提交。
+- 上午 8 点后还没出刊会重试，包括抓取失败、模型失败、没有入选新闻。只有符合标准的内容才会发布。若已经生成而线上简报或日志还不同步，则只重新部署已有文件。线上完全一致时跳过。
+- 在 Actions 的 Morning check 里查看每次检查，结果摘要会说明具体原因。外部调度显示为 `workflow_dispatch`。需要手动检查时运行 Morning check。只有确实要再做一期，才在 AI Daily 的 Run workflow 中勾选「立即重新抓取」。
+- 如要改时刻，同步修改 `morning.yml` 的 Asia/Shanghai 表达式和 `daily.yml` 的 UTC 计划。删除外部定时注释并卸载此应用可以停用独立调度，原有 GitHub 计划仍保留。
+- 08:00 为触发时刻，排队、生成和发布仍需要时间。两种调度都依赖 GitHub Actions 执行和 Pages 发布，平台故障期间仍可能延迟。
 
 ## 文件夹结构
 
@@ -25,6 +35,7 @@ ai-daily/
 ├── .gitignore
 ├── .github/
 │   └── workflows/
+│       ├── morning.yml                 独立定时调度入口
 │       └── daily.yml                   定时、手动运行、缓存、回写和发布
 ├── config/
 │   ├── profile.json                    关注领域、工具、排除词和条数
@@ -35,6 +46,7 @@ ai-daily/
 │   ├── sources.py                      RSS、Atom、DeepSeek、GitHub 采集
 │   ├── engine.py                       校验并启动本地模型
 │   ├── editor.py                       排序、去重、JSON Schema、成稿校验
+│   ├── morning.py                      检查仓库与线上发布状态
 │   └── update.py                       串联流程、更新日志和归档
 ├── site/
 │   ├── index.html                      阅读界面
@@ -49,6 +61,7 @@ ai-daily/
 │       └── archive/                    每次出刊新增一个带时间戳的 JSON
 └── tests/
     ├── test_sources.py                 信息源解析、失败隔离测试
+    ├── test_morning.py                 触发、补跑、补发与去重测试
     └── test_pipeline.py                去重、模型输出、归档和失败保留测试
 ```
 
@@ -85,13 +98,13 @@ ai-daily/
 3. **发布为公开仓库。** 回到 Desktop，检查左侧 Changes 中有 `.github/workflows/daily.yml`。在 Summary 输入 `First edition`，点 `Commit to main`（分支实际名称可能不同）。点 `Publish repository`，取消勾选 `Keep this code private`，确认这是自己的个人账号，点 `Publish repository`。[图文指引](https://docs.github.com/en/desktop/overview/creating-your-first-repository-using-github-desktop)
 4. **开启 Pages。** 在浏览器打开 `https://github.com/你的用户名/ai-daily`，点仓库的 `Settings → Pages`。在 `Build and deployment → Source` 选择 **GitHub Actions**。不要另建示例工作流。[官方说明](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 5. **检查定时任务和权限。** 点仓库的 `Actions`，如弹出启用提示，确认启用。左边应出现 **AI Daily**。项目已声明写入本仓库内容和发布 Pages 所需的权限，个人仓库通常无须手工打开额外权限。无需填写 Secrets、API Key 或个人令牌。`.github/workflows/daily.yml` 中已有两行定时计划，无须再添加计划。
-6. **立即运行一次。** 点 `Actions → AI Daily → Run workflow`，选择默认分支并点绿色 `Run workflow`。首次要下载约 2.5 GB 模型，请留出数分钟或更久。点击这次任务，先看 `build` 再看 `deploy`。[如何手动运行](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow)
+6. **立即运行一次。** 点 `Actions → AI Daily → Run workflow`，选择默认分支并点绿色 `Run workflow`。首次要下载约 2.5 GB 模型，请留出数分钟或更久。已有当天简报时默认只检查，首次部署可勾选「立即重新抓取」。点击这次任务，先看 `build` 再看 `deploy`。[如何手动运行](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow)
 7. **验收网页。** 打开 `Settings → Pages → Visit site` 或部署任务给出的链接，通常为 `https://你的用户名.github.io/ai-daily/`。点「更新日志」，确认最近检查已变为你刚刚运行的时间。点一条收藏，刷新后进「我的收藏」验证。再打开历史归档、复制一个方法提示词。没有合格新闻时上次内容更新时间不会改变，检查时间仍会变化。
 8. **确认自动运行。** 次日北京时间 08:00 后到 Actions 查看触发方式为 `schedule` 的记录。08:47 的任务若快速结束且跳过部署，通常表示当天已正常更新。若整点延迟，请稍等或用第 6 步补跑。GitHub Desktop 不需要保持打开。
 
 ## 以后怎么改
 
-在 GitHub 仓库网页打开对应文件，点右上角铅笔，修改并点 `Commit changes` 保存到默认分支。配置将在下次运行时生效，也可以再点一次 `Run workflow`。JSON 文件用英文双引号、英文逗号，不要加注释或末尾逗号。
+在 GitHub 仓库网页打开对应文件，点右上角铅笔，修改并点 `Commit changes` 保存到默认分支。配置将在下次运行时生效，也可以再点一次 `Run workflow` 并勾选「立即重新抓取」。JSON 文件用英文双引号、英文逗号，不要加注释或末尾逗号。
 
 | 我要做什么 | 修改哪里 |
 | --- | --- |

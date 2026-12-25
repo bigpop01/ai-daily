@@ -1,6 +1,13 @@
 name: AI Daily
 on:
+  workflow_call:
   workflow_dispatch:
+    inputs:
+      force:
+        description: '立即重新抓取（即使今天已出刊）'
+        type: boolean
+        required: false
+        default: false
   schedule:
     - cron: '0 0 * * *'   # UTC 00:00 = 北京时间 08:00
     - cron: '47 0 * * *'  # 当天正常完成就跳过，防止整点漏调度
@@ -27,24 +34,8 @@ jobs:
       - id: gate
         name: Check today's edition
         env:
-          TRIGGER: ${{ github.event_name }}
-        run: |
-          python3 - <<'PY'
-          import datetime as dt, json, os, pathlib
-          info = json.loads(pathlib.Path("site/data/status.json").read_text())
-          tz = dt.timezone(dt.timedelta(hours=8))
-          today = dt.datetime.now(tz).date().isoformat()
-          last = info["attempts"][0] if info["attempts"] else {}
-          from scripts.update import schedule
-          due = today + "T" + schedule(pathlib.Path("."))
-          checked = last.get("checkedAt","")
-          done = (checked[:10] == today and checked[:16] >= due and
-                  (last.get("state") in {"ok","quiet"} or
-                   (last.get("state") == "partial" and last.get("added",0) > 0)))
-          run = os.environ["TRIGGER"] == "workflow_dispatch" or not done
-          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-              print("publish=" + str(run).lower(), file=f)
-          PY
+          FORCE_REFRESH: ${{ github.event_name == 'workflow_dispatch' && inputs.force == true }}
+        run: python3 -m scripts.morning
       - uses: actions/setup-python@v7
         if: steps.gate.outputs.publish == 'true'
         with:
@@ -53,7 +44,7 @@ jobs:
         if: steps.gate.outputs.publish == 'true'
         run: python -m unittest discover -s tests
       - name: Cache verified model and CPU runtime
-        if: steps.gate.outputs.publish == 'true'
+        if: steps.gate.outputs.refresh == 'true'
         uses: actions/cache@v6
         continue-on-error: true
         with:
@@ -63,12 +54,12 @@ jobs:
           key: cpu-${{ runner.os }}-${{ hashFiles('scripts/engine.py') }}
       - id: refresh
         name: Fetch, curate and validate
-        if: steps.gate.outputs.publish == 'true'
+        if: steps.gate.outputs.refresh == 'true'
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python -m scripts.update
       - name: Save archive and run status
-        if: steps.gate.outputs.publish == 'true'
+        if: steps.gate.outputs.refresh == 'true'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
