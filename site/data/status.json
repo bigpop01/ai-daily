@@ -2,6 +2,11 @@
   "schedule": "08:00",
   "issues": [
     {
+      "file": "20261226-080524.json",
+      "at": "2026-12-26T08:05:24+08:00",
+      "count": 5
+    },
+    {
       "file": "20261225-120253.json",
       "at": "2026-12-25T12:02:53+08:00",
       "count": 4
@@ -27,7 +32,7 @@
       "name": "OpenAI",
       "url": "https://openai.com/news/rss.xml",
       "status": "ok",
-      "count": 168,
+      "count": 163,
       "message": "抓取成功"
     },
     {
@@ -41,7 +46,7 @@
       "name": "DeepSeek",
       "url": "https://api-docs.deepseek.com/zh-cn/updates/",
       "status": "ok",
-      "count": 2,
+      "count": 3,
       "message": "抓取成功"
     },
     {
@@ -95,6 +100,16 @@
     }
   ],
   "attempts": [
+    {
+      "checkedAt": "2026-12-26T08:05:24+08:00",
+      "state": "ok",
+      "message": "新增 5 条动态、4 条方法、0 条变化。",
+      "fetched": 232,
+      "candidates": 16,
+      "added": 5,
+      "ok": 10,
+      "total": 10
+    },
     {
       "checkedAt": "2026-12-25T12:02:53+08:00",
       "state": "ok",

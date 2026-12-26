@@ -1,0 +1,173 @@
+{
+  "updatedAt": "2026-12-26T08:05:24+08:00",
+  "origin": "automatic",
+  "news": [
+    {
+      "id": "n-04276bf6a3b1bd4031",
+      "title": "OpenAI Voyager 推出新 AI 能力访问计划",
+      "summary": "OpenAI Voyager 是一项新计划，为公司和研究人员提供突破性 AI 能力，用于解决长期难题和实现不可能结果。该计划聚焦于高难度问题的自动化与创新解决方案。",
+      "benefit": "为一项科研项目设计一个使用 Voyager 的初步任务流程。",
+      "score": 5,
+      "tags": [
+        "OpenAI",
+        "Voyager"
+      ],
+      "category": "副业",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/voyager",
+      "published": "2026-12-21",
+      "originalTitle": "Introducing OpenAI Voyager"
+    },
+    {
+      "id": "n-2c37f3e86bca3dec5e",
+      "title": "Gemini Titanium 推出前沿网络安全模型",
+      "summary": "Gemini Titanium 是我们面向前沿网络安全的模型，具备最先进的防御性能。该模型专为应对复杂网络威胁而设计，支持实时检测与响应。",
+      "benefit": "在团队安全策略中引入 Gemini Titanium 模型进行漏洞分析和威胁建模。",
+      "score": 5,
+      "tags": [
+        "Gemini",
+        "网络安全"
+      ],
+      "category": "副业",
+      "source": "Google Gemini",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+      "published": "2026-12-17",
+      "originalTitle": "Advancing frontier cyber defense with Gemini Titanium"
+    },
+    {
+      "id": "n-8910bbd0b882515626",
+      "title": "DeepSeek Search API 支持图片搜索",
+      "summary": "Search API 现已支持以文搜图与以图搜图，可附带文字描述辅助搜索，也可只对图片中的指定区域进行搜索。结果包含图片与文字，计费标准与文本搜索一致。",
+      "benefit": "尝试用文字描述查找一张特定场景的图片，再用图片区域搜索验证结果。",
+      "score": 4,
+      "tags": [
+        "DeepSeek",
+        "图像搜索"
+      ],
+      "category": "办公",
+      "source": "DeepSeek",
+      "url": "https://api-docs.deepseek.com/zh-cn/updates/#search-api-%E6%94%AF%E6%8C%81%E5%9B%BE%E7%89%87%E6%90%9C%E7%B4%A2",
+      "published": "2026-12-25",
+      "originalTitle": "Search API 支持图片搜索"
+    },
+    {
+      "id": "n-d6274a79b83000b0a7",
+      "title": "Ollama 更可靠工具调用与响应速度提升",
+      "summary": "Muse Glimmer 1.0 和 1.5 提升了工具调用的可靠性。Claude Code 在 MLX 运行器中的响应速度加快，提示缓存现在在客户端编辑回复前保持不变。",
+      "benefit": "在本地运行 Ollama 时，使用 Muse Glimmer 模型调用工具并验证其输出一致性。",
+      "score": 4,
+      "tags": [
+        "Ollama",
+        "工具调用"
+      ],
+      "category": "编程",
+      "source": "Ollama",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.26",
+      "published": "2026-12-24",
+      "originalTitle": "Ollama v0.40.26"
+    },
+    {
+      "id": "n-02f1f7d4253babab0f",
+      "title": "Google Workspace 新增 AI 代理操作权限",
+      "summary": "我们正在扩展 Google Workspace 模型上下文协议（MCP）工具集和 Workspace CLI 命令，覆盖 Google Tasks 和 Google Chat。用户现在可在 Workspace Studio 中获得对第三方 AI 代理使用 MCP 和 CLI 的新可见性与控制权。",
+      "benefit": "在 Google Tasks 中使用 AI 代理创建任务列表，再检查其执行流程是否符合预期。",
+      "score": 4,
+      "tags": [
+        "Google Workspace",
+        "AI 代理"
+      ],
+      "category": "办公",
+      "source": "Google Workspace",
+      "url": "https://workspaceupdates.googleblog.com/2026/12/new-workspace-mcp-and-cli-updates-and-workspace-studio-approval-controls.html",
+      "published": "2026-12-19",
+      "originalTitle": "New Workspace MCP and CLI updates and Workspace Studio approval controls"
+    }
+  ],
+  "methods": [
+    {
+      "id": "m-meeting",
+      "title": "把会议讨论拆成可追踪的待办",
+      "problem": "一场会里既有建议也有决定，会后很容易把一句“可以考虑”写成任务。",
+      "category": "办公",
+      "tags": [
+        "会议",
+        "总结"
+      ],
+      "steps": [
+        "把纪要按发言顺序编号，用角色名替换人名，保留会议日期。",
+        "粘贴模板和纪要，先核对模型列出的决定与原句。",
+        "只把明确承诺的事项录入任务表，再用追问清单向参会人确认缺项。"
+      ],
+      "prompt": "会议日期为【日期】。请把以下记录分成已决定、已承诺的行动、仍在讨论三组。行动表逐行写任务、负责人、期限、验收条件、原句编号。每行只写一件事，缺失项写“待确认”。建议与假设留在讨论组。遇到“下周前”等含糊时间保留原话。最后给出最多三条会后追问，每条只确认一个缺项。\n会议记录\n【带编号的纪要】",
+      "tools": [
+        "ChatGPT（网页版，文本对话）",
+        "DeepSeek（网页版，文本对话）"
+      ],
+      "updated": "2026-12-24"
+    },
+    {
+      "id": "m-regression",
+      "title": "把需求里的边界条件写成回归测试",
+      "problem": "功能主流程已经通过，临界值、重复操作和失败后的状态仍容易漏测。",
+      "category": "编程",
+      "tags": [
+        "测试",
+        "需求分析"
+      ],
+      "steps": [
+        "给每条业务规则编号，附上一个已有测试的写法。",
+        "先确认输入、预期结果和未定义行为，再选择需要生成的测试。",
+        "在本地测试环境运行，记录失败的断言并回查对应业务规则。"
+      ],
+      "prompt": "依据【编号需求】和【现有测试样例】，为【功能】做一张回归测试表。每行写规则编号、前置状态、输入、操作、预期输出、操作后状态。覆盖最小值及其两侧、重复提交、空输入和失败后重试，只保留本需求适用的情况。没有依据的预期写“规则待定”。待我确认后，用【语言和测试框架版本】给出选中用例的测试代码，沿用样例接口，禁止虚构调用方法。",
+      "tools": [
+        "Gemini（网页版，文本对话）",
+        "DeepSeek（网页版，文本对话）"
+      ],
+      "updated": "2026-12-24"
+    },
+    {
+      "id": "m-scope",
+      "title": "接单前先列清交付范围和验收条件",
+      "problem": "客户只说“做一套内容”，双方对数量、修改轮次和交付格式的理解可能不同。",
+      "category": "副业",
+      "tags": [
+        "需求分析",
+        "客户沟通"
+      ],
+      "steps": [
+        "脱敏后粘贴客户原话，补充自己能提供的服务范围。",
+        "核对明确要求与尚未确认的项目，选出最影响工作量的三个问题。",
+        "拿到回复后更新交付表，逐项确认数量、格式、验收方式和时间。"
+      ],
+      "prompt": "根据客户原话【脱敏需求】和我的服务范围【可提供的内容】，整理交付清单。每行列出交付物、数量、格式、客户需提供的材料、修改轮次、期限和可观察的验收条件。明确要求附原句，推测另列，缺失写“待确认”。从最影响工作量的缺项中选三个，写成一段可以发给客户的简短问题。请勿替我承诺费用、时间或额外服务。",
+      "tools": [
+        "DeepSeek（网页版，文本对话）",
+        "ChatGPT（网页版，文本对话）"
+      ],
+      "updated": "2026-12-24"
+    },
+    {
+      "id": "m-evidence",
+      "title": "把几篇互相矛盾的报道放在一起核对",
+      "problem": "多篇文章引用同一份公告，转述次数多了容易被误当成多方证实。",
+      "category": "调研",
+      "tags": [
+        "事实核查",
+        "信息整理"
+      ],
+      "steps": [
+        "给材料编号，贴出发布时间、引用对象和涉及争议的段落。",
+        "要求模型按主张对齐材料，标出引用链、适用日期和样本差异。",
+        "优先查证会改变结论的分歧，找到一手材料后再更新判断。"
+      ],
+      "prompt": "我要核对【具体问题】。先把各份材料的说法拆成可单独核实的主张，再按主张列出支持、反对、未涉及的材料编号及关键原句。标出明确引用同一原始材料的报道，引用关系不明时写“来源关系未知”。检查分歧是否源于日期、地区、版本或统计口径不同。最后分别写出可以确认的结论、仍有争议的部分和最值得查找的一手证据。请勿生成链接。\n【材料编号、日期、引用对象和摘录】",
+      "tools": [
+        "DeepSeek（网页版，文本对话）",
+        "Gemini（网页版，文本对话）"
+      ],
+      "updated": "2026-12-24"
+    }
+  ],
+  "changes": []
+}
